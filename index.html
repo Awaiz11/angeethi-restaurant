@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angeethi Restaurant</title>
+<meta name="description" content="Demo website for Angeethi, a made-up Lahori karahi restaurant: scroll-driven 3D cooking story, menu, family deals, WhatsApp order basket and table booking.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#top"><span>Angeethi</span><span class="ur" lang="ur" dir="rtl">انگیٹھی</span></a>
+  <button class="burger" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><b>Menu</b></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#popular">Popular</a><a href="#deals">Family deals</a><a href="#menu">Full menu</a><a href="#kitchen">Our karahi</a><a href="#seating">Seating</a><a href="#delivery">Delivery</a>
+    <a class="btn small" href="#book">Reserve a table</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="copy">
+    <h1>Lahori karahi, cooked after you order.</h1>
+    <p>Karahi in desi ghee, seekh kebab over real charcoal and naan straight from the clay tandoor. Eat in the family hall, on the rooftop, or take it home hot.</p>
+    <div class="row"><a class="btn" href="#popular">Order now</a><a class="btn ghost" href="#book">Reserve a table</a></div>
+    <dl class="facts">
+      <div><dt>Open</dt><dd>1 pm to 1 am</dd></div>
+      <div><dt>Karahi ready in</dt><dd>35 minutes</dd></div>
+      <div><dt>Seating</dt><dd>Hall and rooftop</dd></div>
+    </dl>
+  </div>
+  <div class="table" id="table" aria-hidden="true">
+    <i class="glow"></i>
+    <img class="sp naan" src="p/naan.webp" alt="" width="440" height="440" style="--d:.6;--i:1">
+    <img class="sp raita" src="p/raita.webp" alt="" width="440" height="440" style="--d:.5;--i:2">
+    <img class="sp lassi" src="p/lassi.webp" alt="" width="440" height="440" style="--d:.7;--i:3">
+    <img class="sp pot" src="f/64.webp" alt="" width="720" height="720" style="--d:1;--i:0">
+    <span class="steam"><b></b><b></b><b></b></span>
+    <img class="sp salad" src="p/salad.webp" alt="" width="440" height="440" style="--d:1.5;--i:4">
+    <img class="sp kebab" src="p/kebab.webp" alt="" width="440" height="440" style="--d:1.7;--i:5">
+  </div>
+</section>
+
+<section class="picks" aria-label="Tonight's picks"><h2>Tonight's picks</h2><ul id="picks"></ul></section>
+
+<section class="story" id="kitchen">
+  <div class="view" id="view">
+    <div class="viewin">
+      <i class="glow"></i>
+      <canvas id="pan" width="720" height="720" role="img" aria-label="A karahi on a coal stove, cooking step by step as you scroll"></canvas>
+      <span class="steam"><b></b><b></b><b></b></span>
+    </div>
+    <ol class="rail" id="rail"><li>Heat</li><li>Chicken</li><li>Tomatoes</li><li>Spice</li><li>Finish</li></ol>
+  </div>
+  <div class="steps">
+      <section class="step"><div class="card"><h2>Iron first, over live coal.</h2><p>The empty karahi sits on the angeethi until it just starts to smoke. A cold pan makes watery gravy.</p>
+        <ul class="ing"><li><span>Pan</span><span>Hand-beaten iron</span></li><li><span>Flame</span><span>As high as it goes</span></li><li><span>Time</span><span>3 minutes</span></li></ul></div></section>
+      <section class="step"><div class="card"><h2>Chicken in desi ghee.</h2><p>Small pieces, bone in, seared hard so the edges catch and the juice stays inside.</p>
+        <ul class="ing"><li><span>Chicken</span><span>1 kg, cut small</span></li><li><span>Desi ghee</span><span>1 cup</span></li><li><span>Ginger garlic</span><span>2 spoons</span></li><li><span>Time</span><span>10 minutes</span></li></ul></div></section>
+      <section class="step"><div class="card"><h2>Tomatoes, no water.</h2><p>Halved tomatoes go on top, skins up. Once soft, the skins come off and the rest becomes the gravy.</p>
+        <ul class="ing"><li><span>Tomatoes</span><span>750 g</span></li><li><span>Salt</span><span>To taste</span></li><li><span>Time</span><span>12 minutes</span></li></ul></div></section>
+      <section class="step"><div class="card"><h2>Pepper and patience.</h2><p>Black pepper and red chili are crushed fresh. The flame stays high until the ghee shows on top.</p>
+        <ul class="ing"><li><span>Black pepper</span><span>Crushed</span></li><li><span>Red chili</span><span>Crushed</span></li><li><span>Cumin and coriander</span><span>Roasted</span></li><li><span>Time</span><span>7 minutes</span></li></ul></div></section>
+      <section class="step"><div class="card"><h2>Ginger, green chili, coriander.</h2><p>They go in last so they stay sharp. The karahi comes to your table still bubbling.</p>
+        <ul class="ing"><li><span>Ginger</span><span>Cut in fine strips</span></li><li><span>Green chili</span><span>Whole</span></li><li><span>Coriander</span><span>A full handful</span></li><li><span>Serve with</span><span>Roghni naan, raita</span></li></ul></div></section>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+<section class="sec" id="popular">
+  <div class="wrap">
+    <div class="head"><h2>What people order most</h2><p>Add dishes to your basket, then send the order to us on WhatsApp. Prices are samples for this demo.</p></div>
+    <ul class="dishes" id="dishes"></ul>
+  </div>
+</section>
+
+<section class="sec red" id="deals">
+  <div class="wrap">
+    <div class="head"><h2>Family deals</h2><p>One price for the whole table. Salad, raita and mint chutney come with every deal.</p></div>
+    <div class="deals" id="dealList"></div>
+  </div>
+</section>
+
+<section class="sec paper" id="menu">
+  <div class="wrap">
+    <div class="head"><h2>The full menu</h2><p>Prices are in rupees. Tap the plus beside a dish to add it to your basket.</p></div>
+    <div class="menu-cols" id="fullMenu"></div>
+  </div>
+</section>
+
+<section class="sec" id="standards">
+  <div class="wrap four">
+    <div><h3>Meat cut the same morning</h3><p>Chicken and mutton are bought daily. Nothing is frozen and brought back.</p></div>
+    <div><h3>Pure desi ghee</h3><p>Every karahi is cooked in ghee. Ask if you would like it in cooking oil.</p></div>
+    <div><h3>Clay tandoor</h3><p>Naan and roti are slapped onto the clay wall only after your order comes in.</p></div>
+    <div><h3>Real charcoal</h3><p>Tikka and kebab are cooked over wood charcoal, never on a gas grill.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="seating">
+  <div class="wrap split">
+    <div>
+      <h2>Where you can sit</h2>
+      <div class="arches">
+        <figure><img src="img/hall.webp" alt="Wooden dining hall with families at their tables" width="614" height="819" loading="lazy"><figcaption><h3>Family hall</h3><p>Separate seating, with high chairs.</p></figcaption></figure>
+        <figure><img src="img/roof.webp" alt="Rooftop table at night with hanging lamps" width="614" height="819" loading="lazy"><figcaption><h3>Rooftop</h3><p>Open evenings under warm lamps.</p></figcaption></figure>
+        <figure><img src="img/tandoor.webp" alt="A baker rolling bread beside a lit oven" width="614" height="819" loading="lazy"><figcaption><h3>Open tandoor</h3><p>Watch your bread being made.</p></figcaption></figure>
+      </div>
+    </div>
+    <div class="events">
+      <h2>Events and parties</h2>
+      <p>Birthdays, aqeeqah, office dinners. Book the hall or the rooftop for 20 to 120 guests.</p>
+      <table>
+        <tr><th>Simple dinner<span>Chicken karahi, naan, raita, salad, soft drink</span></th><td>Rs 1,150 a head</td></tr>
+        <tr><th>Full dinner<span>Karahi, seekh kebab, biryani, naan, kheer</span></th><td>Rs 1,750 a head</td></tr>
+        <tr><th>Wedding style<span>Mutton karahi, chops, pulao, two sweets, Kashmiri chai</span></th><td>Rs 2,900 a head</td></tr>
+      </table>
+      <a class="btn" href="#book">Ask for a date</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="delivery">
+  <div class="wrap split">
+    <div>
+      <h2>Home delivery</h2>
+      <p>Karahi travels in a sealed steel pan inside a thermal bag, with the naan packed separately so it does not turn soft.</p>
+      <ol class="how">
+        <li><b>Fill your basket</b><span>Pick dishes from the menu above.</span></li>
+        <li><b>Send it on WhatsApp</b><span>Add your address in the same message.</span></li>
+        <li><b>We confirm the time</b><span>Usually 45 to 60 minutes.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Sample delivery areas</h3>
+      <table>
+        <tr><th>Khayaban-e-Amin</th><td>Free</td></tr>
+        <tr><th>Valencia Town</th><td>Rs 150</td></tr>
+        <tr><th>Wapda Town</th><td>Rs 150</td></tr>
+        <tr><th>Bahria Town</th><td>Rs 200</td></tr>
+        <tr><th>Johar Town</th><td>Rs 220</td></tr>
+        <tr><th>DHA</th><td>Rs 300</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec red" id="book">
+  <div class="wrap split">
+    <div>
+      <h2>Reserve a table</h2>
+      <p>Fill this in and send it to us on WhatsApp. We reply to confirm your table.</p>
+      <form id="form" novalidate>
+        <label>Your name<input id="f-name" name="name" required autocomplete="name"></label>
+        <div class="pair">
+          <label>Date<input id="f-date" type="date" name="date" required></label>
+          <label>Time<input id="f-time" type="time" name="time" value="20:00" required></label>
+        </div>
+        <div class="pair">
+          <label>Guests<select id="f-guests" name="guests"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10 or more</option></select></label>
+          <label>Seating<select id="f-seat" name="seat"><option>Family hall</option><option>Rooftop</option></select></label>
+        </div>
+        <button class="btn dark" type="submit">Prepare my booking</button>
+        <p id="err" role="alert"></p>
+        <div id="done" hidden><p id="msg"></p><a class="btn dark" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+      </form>
+    </div>
+    <div class="faq">
+      <h2>Questions</h2>
+      <details open><summary>How long does a karahi take?</summary><p>About 35 minutes, because it is cooked after you order. Call ahead and it will be ready when you arrive.</p></details>
+      <details><summary>Can you make it less spicy?</summary><p>Yes. Tell us mild, medium or hot. For children we can leave out the green chili.</p></details>
+      <details><summary>Half or full: how many people?</summary><p>A half karahi (half kg) feeds two. A full karahi (1 kg) feeds four with naan.</p></details>
+      <details><summary>Do you have parking?</summary><p>Add your restaurant's parking details here.</p></details>
+      <details><summary>How can I pay?</summary><p>Add the payment methods your restaurant accepts here.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="visit">
+  <div class="wrap foot">
+    <div><p class="big">Angeethi <span class="ur" lang="ur" dir="rtl">انگیٹھی</span></p><p>Lahori karahi, charcoal and tandoor.</p></div>
+    <div><h3>Visit</h3><p>Your restaurant's address goes here.<br>Your phone number goes here.</p></div>
+    <div><h3>Hours</h3><p>Saturday to Thursday: 1 pm to 1 am<br>Friday: 2 pm to 1 am</p></div>
+    <div><h3>Go to</h3><p><a href="#popular">Popular dishes</a><br><a href="#menu">Full menu</a><br><a href="#book">Reserve a table</a></p></div>
+  </div>
+  <div class="wrap fine"><span>Demo concept. Angeethi is not a real restaurant. Photos from Pexels are for illustration.</span><span>Designed by Aawaiz Ijaz, <a href="https://nexaflow-brown.vercel.app">NexaFlow</a></span></div>
+</footer>
+
+<div class="basket" id="basket" hidden>
+  <div class="sheet" id="sheet" hidden>
+    <h2>Your basket</h2>
+    <ul id="lines"></ul>
+    <label>Delivery address (leave empty for takeaway)<input id="addr" autocomplete="street-address"></label>
+    <a class="btn" id="orderWa" href="https://wa.me/" target="_blank" rel="noopener">Send order on WhatsApp</a>
+  </div>
+  <button class="bar" id="bar" aria-expanded="false" aria-controls="sheet"><span id="count"></span><b id="total"></b><span class="open">View basket</span></button>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>
